@@ -48,13 +48,13 @@ Another issue lies in drawing rectangles during the final step, as not every tex
 
 The image below is a different section of the same fold used in the examples above, showing that even within the same fold some heuristics might be suitable in one part but yield bad results in another: The lower blue box is a bad approximation. I manually added two red boxes to show the desired result. They demonstrate how
 
-1. the Heuristic 2. was chosen too high, as the vertical separator between them is too short and thus missed out, leading to the connection of actually separate text blocks during step 2 (morphological opening);
-2. the polygonal shape of the right box cannot be approximated during step 3 (drawing boxes);
+1. heuristic 2 was chosen too high, as the vertical separator between them is too short and thus missed out, leading to the connection of actually separate text blocks during step 2 (morphological opening); however lowering the value for heuristic 2 will lead to headings being removed in step 1 due to multiple characters ending up connected after binarization;
+2. the polygonal shape of the right red box cannot be approximated during step 3 (drawing boxes);
 3. the heading is missed out: Headings are often too far away to connect with the text block during step 2.
-4. We also see how Heuristic 4. was chosen too high, as a whole text block at the top of the image is missed out.
+4. We also see how heuristic 4 was chosen too high, as a whole text block at the top of the image is missed out; however lowering heuristic 4 leads to considerable increase in noise.
 
 ![](https://raw.githubusercontent.com/exc-asia-and-europe/ecpo-full-text/main/wiki_images/morphology_problems.png)
 
-Finally, this approach doesn't seem fit to extract text blocks from entire folds of the whole corpus, especially due to spacing showing substantial variation over the years, issues and even within one single fold, making step 2 rather hard to automate. The method however does remain useful for separating multiple text blocks extracted with different approaches.
+Finally, this approach doesn't seem fit to extract text blocks from entire folds of the whole corpus, especially due to **substantial variation in spacing** over the years, issues and even within one single fold, making step 2 rather hard to automate. The method however does remain useful for separating multiple text blocks extracted with different approaches.
 
 ### Finding and Connecting Separators
