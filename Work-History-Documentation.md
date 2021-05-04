@@ -1,4 +1,4 @@
-# Work History Documentation
+# Text Block Extraction
 
 Approaching the challenge of extracting full texts from the entertainment newspaper 晶報, I have looked into both rule-based and machine learning driven document segmentation approaches.
 
@@ -59,4 +59,6 @@ Finally, this approach doesn't seem fit to extract text blocks from entire folds
 
 ### Finding and Connecting Separators
 
-A fundamentally different
+[to be filled]
+
+## AI-driven Approaches
