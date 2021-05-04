@@ -53,4 +53,8 @@ The image below is a different section of the same fold used in the examples abo
 3. the heading is missed out: Headings are often too far away to connect with the text block during step 2.
 4. We also see how Heuristic 4. was chosen too high, as a whole text block at the top of the image is missed out.
 
+![](https://raw.githubusercontent.com/exc-asia-and-europe/ecpo-full-text/main/wiki_images/morphology_problems.png)
+
+Finally, this approach doesn't seem fit to extract text blocks from entire folds of the whole corpus, especially due to spacing showing substantial variation over the years, issues and even within one single fold, making step 2 rather hard to automate. The method however does remain useful for separating multiple text blocks extracted with different approaches.
+
 ### Finding and Connecting Separators
