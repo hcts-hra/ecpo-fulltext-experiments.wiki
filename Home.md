@@ -10,7 +10,7 @@ The following two sections will use this crop as an example:
 
 ### Morphological Opening to Connect Text Blocks
 
-This approach roughly follows the description in section 2.1  in [Liu et al. (2010)](https://doi.org/10.1016/j.patrec.2010.03.015).
+This approach roughly follows the description in section 2.1 in [Liu et al. (2010)](https://doi.org/10.1016/j.patrec.2010.03.015).
 
 #### 1. Binarization
 
@@ -55,6 +55,8 @@ The image below is a different section of the same fold used in the examples abo
 
 ![](https://raw.githubusercontent.com/exc-asia-and-europe/ecpo-full-text/main/wiki_images/morphology_problems.png)
 
-Finally, this approach doesn't seem fit to extract text blocks from entire folds of the whole corpus, especially due to **substantial variation in spacing** over the years, issues and even within one single fold, making step 2 rather hard to automate. The method however does remain useful for separating multiple text blocks extracted with different approaches.
+Finally, this approach doesn't seem fit to extract text blocks from entire folds of the whole corpus, especially due to **substantial variation in spacing over the years, issues and even within one single fold**, making step 2 rather hard to automate. The method however does remain useful for separating multiple text blocks extracted with different approaches.
 
 ### Finding and Connecting Separators
+
+A fundamentally different
