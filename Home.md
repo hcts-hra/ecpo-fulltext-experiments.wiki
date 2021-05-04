@@ -35,13 +35,22 @@ Drawing boxes around all connected objects greater than a (again, heuristically 
 #### Heuristics
 
 Heuristics used in this example (in px):
- - Kernel size and offset for adaptive mean thresholding: 305; 10
- - Size of contours to be removed after binarization: 100
- - Kerzel size and no. of erosion/dilation iterations for morphological opening: 3; 5
- - size of contours to draw boxes around after opening: 200
+ 1. Kernel size and offset for adaptive mean thresholding: 305; 10
+ 2. Size of contours to be removed after binarization: 100
+ 3. Kerzel size and no. of erosion/dilation iterations for morphological opening: 3; 5
+ 4. Size of contours to draw boxes around after opening: 200
 
 #### Problems
 
 The main problem with this approach lies in the difficulty to decide upon heuristics that don't only work for one image section or even one image, but e.g. a whole year's collection of issues or even the entire image corpus. One might consider implementing basic algorithms to adapt the above values for each fold.
+
+Another issue lies in drawing rectangles during the final step, as not every text box is rectangular. It also comes with the need to de-rotate the images, as many of the scans have been done at a slight angle which step 3 (drawing boxes) is not dealing with.
+
+The image below is a different section of the same fold used in the examples above, showing that even within the same fold some heuristics might be suitable in one part but yield bad results in another: The lower blue box is a bad approximation. I manually added two red boxes to show the desired result. They demonstrate how
+
+1. the Heuristic 2. was chosen too high, as the vertical separator between them is too short and thus missed out, leading to the connection of actually separate text blocks during step 2 (morphological opening);
+2. the polygonal shape of the right box cannot be approximated during step 3 (drawing boxes);
+3. the heading is missed out: Headings are often too far away to connect with the text block during step 2.
+4. We also see how Heuristic 4. was chosen too high, as a whole text block at the top of the image is missed out.
 
 ### Finding and Connecting Separators
