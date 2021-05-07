@@ -1,7 +1,5 @@
 > **NOTE**: Due to image size this wiki is probably more convenient to read in a half-width window.
 
-## Morphological Opening to Connect Text Blocks
-
 The following section will use this crop as an example:
 
 ![](https://raw.githubusercontent.com/exc-asia-and-europe/ecpo-full-text/main/wiki_images/example_crop.jpg)
