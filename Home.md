@@ -1,4 +1,4 @@
-This wiki documents the process of extracting full text from the 1919–1941 issues of the Republican Chinese entertainment newspaper 晶報 _Jīngbào_.
+This wiki documents the process of extracting full text from the 1919–1940 issues of the Republican Chinese entertainment newspaper 晶報 _Jīngbào_.
 
 ---
 Content:
