@@ -51,3 +51,5 @@ The image below is a different section of the same fold used in the examples abo
 
 
 Finally, this approach doesn't seem fit to extract text blocks from entire folds of the whole corpus, especially due to **substantial variation in spacing over the years, issues and even within one single fold**, making step 2 rather hard to automate. The method however does remain useful for separating multiple text blocks extracted with different approaches.
+
+Read next: [[Finding and Connecting Separators]] or go back to [[Home]].
