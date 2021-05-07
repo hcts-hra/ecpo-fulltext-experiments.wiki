@@ -9,7 +9,9 @@ While the bottom-up approach described before removes separators and then relies
 
 ### 1. Binarization
 
-[to be done]
+Binarization is done by adaptive mean thresholding using a very small region (e.g. 21x21 px) to compute the mean and a small positive constant c to prevent some of the noise (threshold = mean - c, lower threshold means less black pixels).
+
+### 2. 
 
 ### 5. Corner Detection
 
