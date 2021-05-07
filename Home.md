@@ -1,1 +1,14 @@
-Welcome to the ecpo-full-text wiki!
+This wiki documents the process of extracting full text from the 1919–1941 issues of the Republican Chinese entertainment newspaper 晶報 _Jīngbào_.
+
+---
+Content:
+
+1. Rule-based Approaches
+
+    1.1 [[Morphological Opening to Connect Text Blocks]]
+
+    1.2 [[Finding and Connecting Separators]]
+
+2. ML-driven Approaches
+
+    2.1 [[Fine-tuning eynollah]]
