@@ -7,6 +7,10 @@ While the bottom-up approach described before removes separators and then relies
 5. Detecting line endings and corners to make final connections
 6. Finding, filtering and smoothing contours
 
+### 1. Binarization
+
+[to be done]
+
 ### 5. Corner Detection
 
 [Harris & Stephens (1988)](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.434.4816&rep=rep1&type=pdf)
