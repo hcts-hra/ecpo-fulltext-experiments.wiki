@@ -7,9 +7,13 @@ While the bottom-up approach described before removes separators and then relies
 5. Detecting line endings and corners to make final connections
 6. Finding, filtering and smoothing contours
 
+A representative crop from 06/12/1923 shall serve to illustrate both the effectiveness and problems of the above procedure:
+
+![](https://raw.githubusercontent.com/exc-asia-and-europe/ecpo-full-text/main/wiki_images/separator_approach/binarized.png)
+
 ### 1. Binarization
 
-Binarization is done by adaptive mean thresholding using a very small region (e.g. 21x21 px) to compute the mean and a small positive constant c to prevent some of the noise (threshold = mean - c, lower threshold means less black pixels).
+Binarization is done by adaptive mean thresholding using a very small region (e.g. 21x21 px) to compute the mean and a small positive constant c to prevent some of the noise (threshold = mean - c, lower threshold means less black pixels). The small kernel 
 
 ### 2. 
 
