@@ -58,8 +58,26 @@ This algorithm makes adjacent white pixels in one row/column black if their numb
 
 ![](https://raw.githubusercontent.com/exc-asia-and-europe/ecpo-full-text/main/wiki_images/separator_approach/rlsa.png)
 
-### 5. Corner Detection
+### 5. Corner Detection and Connection
 
-All of the methods described above only improve 
+All of the methods described above are only able to deal with perfectly vertical or horizontal gaps, however sometimes separators fail to connect in a diagonal way, such as the outermost frame at the top right. Other folds show cases of separators not connecting to very close image corners etc. As a final measure for these cases corner detection as described by [Harris & Stephens (1988)](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.434.4816&rep=rep1&type=pdf) is employed, with detected corners marked as grey dots for illustration:
 
-[Harris & Stephens (1988)](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.434.4816&rep=rep1&type=pdf)
+![](https://raw.githubusercontent.com/exc-asia-and-europe/ecpo-full-text/main/wiki_images/separator_approach/detected_corners.png)
+
+Finally, all corners in close proximity to each other are connected by a line. This, however, also causes more noise:
+
+![](https://raw.githubusercontent.com/exc-asia-and-europe/ecpo-full-text/main/wiki_images/separator_approach/connected_corners.png)
+
+### 6. Finding, Filtering and Smoothing Contours
+
+Every connected white space is extracted and separately morphologically closed using an 80x80 kernel to smoothed out the edges. Finally, in order to only obtain contours of interest, the following size filtering is done (`w` meaning width and `h` height):
+
+`w < 2000 and h < 3000 and ((w > 20 and h > 100) or (w > 100 and h > 20))`
+
+The first part removes whole-page contours, the second part only allows for contours of certain minimum size: If it's slim, then it must be long. This leaves us with the final result of this method:
+
+![](https://raw.githubusercontent.com/exc-asia-and-europe/ecpo-full-text/main/wiki_images/separator_approach/smoothed_contours.png)
+
+### Problems
+
+[to be filled]
