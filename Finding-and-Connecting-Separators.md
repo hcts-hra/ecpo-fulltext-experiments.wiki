@@ -54,7 +54,7 @@ The margin (number of `-10`s, in the example `3`) and the width and height of th
 
 ### 4. RLSA
 
-This algorithm makes adjacent white pixels in one row/column black if their number is below a certain value, which is effective for closing smaller gaps, e.g. between double-lined separators or other gaps the steps before have still left open (e.g. in the red-boxed area two images earlier). However, it has to be applied with care as a threshold chosen too high will result in single character columns (or lines) enclosed by separators getting closed up as well.
+[This algorithm](https://pypi.org/project/pythonRLSA/) makes adjacent white pixels in one row/column black if their number is below a certain value, which is effective for closing smaller gaps, e.g. between double-lined separators or other gaps the steps before have still left open (e.g. in the red-boxed area two images earlier). However, it has to be applied with care as a threshold chosen too high will result in single character columns (or lines) enclosed by separators getting closed up as well.
 
 ![](https://raw.githubusercontent.com/exc-asia-and-europe/ecpo-full-text/main/wiki_images/separator_approach/rlsa.png)
 
