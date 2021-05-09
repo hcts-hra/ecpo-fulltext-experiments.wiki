@@ -80,4 +80,6 @@ The first part removes whole-page contours, the second part only allows for cont
 
 ### Problems
 
+The result is satisfactory considering low computation costs, especially compared to ML-based approaches, however by far not (yet) perfect:
+
 [to be filled]
