@@ -35,7 +35,7 @@ Since the vast majority of separators in the corpus don't connect which would la
 
 ![](https://raw.githubusercontent.com/exc-asia-and-europe/ecpo-full-text/main/wiki_images/separator_approach/extended_separators.png)
 
-As explained above, some polluted or uniliterally connected separators' bounding boxes won't exceed the aspect ratio necessary for the step above. This can be countered with a less elegant approach employing a convolutional filter that will recognize open line-endings. An exemplary filter to find bottom endings of vertical lines looks like this:
+As explained above, some polluted or uniliterally connected separators' bounding boxes won't exceed the aspect ratio necessary for the step above. This can be countered with a less elegant approach employing a convolutional filter that will recognize open line-endings and extend them with the hope of hitting or getting sufficiently close to other contours. An exemplary filter to find bottom endings of vertical lines looks like this:
 
 ```
 -10 -10 -10   1   1   1   1 -10 -10 -10
