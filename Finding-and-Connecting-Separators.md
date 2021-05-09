@@ -4,7 +4,7 @@ While the bottom-up approach described before removes separators and then relies
 2. Removing everything except certain contours that are likely to be separators
 3. Extending separators to make them connect with surrounding contours
 4. Applying RLSA to close other small gaps
-5. Detecting line endings and corners to make final connections
+5. Detecting and connecting corner points to make final connections
 6. Finding, filtering and smoothing contours
 
 A representative crop from 06/12/1923 shall serve to illustrate both the effectiveness and problems of the above procedure:
