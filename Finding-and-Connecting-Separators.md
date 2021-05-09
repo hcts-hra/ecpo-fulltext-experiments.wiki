@@ -70,7 +70,7 @@ Finally, all corners in close proximity to each other are connected by a line. T
 
 ### 6. Finding, Filtering and Smoothing Contours
 
-Every connected white space is extracted and separately morphologically closed using an 80x80 kernel to smoothed out the edges. Finally, in order to only obtain contours of interest, the following size filtering is done (`w` meaning width and `h` height):
+Every connected white space is extracted and separately morphologically closed using an 80x80 kernel to smooth out the edges. Finally, in order to only obtain contours of interest, the following size filtering is done (`w` meaning width and `h` height):
 
 `w < 2000 and h < 3000 and ((w > 20 and h > 100) or (w > 100 and h > 20))`
 
