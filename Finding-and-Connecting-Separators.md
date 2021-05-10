@@ -1,3 +1,5 @@
+> **NOTE**: Due to image size this wiki is probably more convenient to read in a half-width window.
+
 While the bottom-up approach described before removes separators and then relies on [[connecting text blocks through morphological operations |Morphological Opening to Connect Text Blocks]], this approach works top-down by finding and connecting the page separators to create closed mask areas for text blocks. This is done by the following steps:
 
 1. Binarization
