@@ -1,19 +1,19 @@
 While the bottom-up approach described before removes separators and then relies on [[connecting text blocks through morphological operations |Morphological Opening to Connect Text Blocks]], this approach works top-down by finding and connecting the page separators to create closed mask areas for text blocks. This is done by the following steps:
 
 1. Binarization
-2. Removing everything except certain contours that are likely to be separators
-3. Extending separators to make them connect with surrounding contours
+2. Extracting contours that are likely to be separators
+3. Extending these contours to make them connect with surrounding contours
 4. Applying RLSA to close other small gaps
 5. Detecting and connecting corner points to make final connections
-6. Finding, filtering and smoothing contours
+6. Finding, filtering and smoothing white space contours
 
-A representative crop from 06/12/1923 shall serve to illustrate both the effectiveness and problems of the above procedure:
+A representative crop from the 06/12/1923 issue of 晶報 shall serve to illustrate both the effectiveness and problems of the above procedure:
 
 ![](https://raw.githubusercontent.com/exc-asia-and-europe/ecpo-full-text/main/wiki_images/separator_approach/separator_approach_example.jpg)
 
 ### 1. Binarization
 
-Binarization is done by adaptive mean thresholding using a very small region (e.g. 21x21 px) to compute the mean and a small positive constant c to prevent some of the noise (threshold = mean - c, lower threshold means less black pixels). The small kernel size serves to make thin separators more visible as even a thin separator is much darker than its direct environment, however this also causes some noise to be emphasized.
+Binarization is done by adaptive mean thresholding using a small kernel (e.g. 21x21 px) to compute the mean and a small positive constant c to prevent some of the noise (threshold = mean - c, lower threshold means less black pixels). The small kernel size serves to make thin separators more visible as even a thin separator is still darker than its direct environment, however it also causes some noise to be emphasized.
 
 ![](https://raw.githubusercontent.com/exc-asia-and-europe/ecpo-full-text/main/wiki_images/separator_approach/binarized.png) 
 
@@ -25,7 +25,7 @@ Separators are heuristically defined as contours (= connected black pixels) whos
 1. is taller or wider than a certain value (e.g. 300 px) and/or
 2. exceeds a certain ratio when dividing either height by width or width by height.
 
-As can be seen, horizontal bars that arise from bad scan quality as well as other bigger contours will cause unwanted noise:
+As can be seen, horizontal bars that arise from bad scan quality as well as other contours will cause unwanted noise:
 
 ![](https://raw.githubusercontent.com/exc-asia-and-europe/ecpo-full-text/main/wiki_images/separator_approach/extracted_separators.png)
 
@@ -78,8 +78,14 @@ The first part removes whole-page contours, the second part only allows for cont
 
 ![](https://raw.githubusercontent.com/exc-asia-and-europe/ecpo-full-text/main/wiki_images/separator_approach/smoothed_contours.png)
 
-### Problems
+### Problems:
 
-The result is satisfactory considering low computation costs, especially compared to ML-based approaches, however by far not (yet) perfect:
+The result is satisfactory considering low computation costs, especially compared to ML-based approaches, however exhibits different types of problems:
 
-[to be filled]
+1. **Noise:** As can be seen in step 2, the contour-based approach to extracting separators also causes some other small contours to be extracted, above all the Chinese character 「一」 "one". Raising the threshold for minimum contour size would however also lead to missing out on fragments of thin horizontal separators. Also, contours arising from image pollution such as visible tears, hairs, backside images shining through, horizontal bars due to bad scan quality etc. may wrongly be extracted, causing text blocks being cut into pieces (as can be seen in the image above where the lower part of the top-left article is split right amidst the expression 「一個重要材料」). This is by far the most severe problem. In the future, this could be addressed by prohibiting separators to cut through text areas recognized by either morphological operations or an OCR tool.
+2. **Dog-ears:** Noise close to the corners of a textbox is particularly likely to cause problems such as its corner being "folded in" (as in the middle-left article where its top-left corner excludes the character 「慚」). More effective noise treatment and remedies described in 1. above could help to reduce them.
+3. **Too thin or missing separators**: Wherever separators are too thin to be fully extracted (as in the top-left article) or are simply missing, this will cause multiple text blocks to connect, requiring further separation at a later stage.
+
+### Conclusion:
+
+This approach is both more successful and more robust than solely relying on [[morphological text block connection|Morphological Opening to Connect Text Blocks]]. Its strength is its reliability, not least because it simply follows the intuition of a human reader considering framed layout elements to belong together. Consequently, headings are far more likely to be included, polygonal article shapes are effortlessly found and extracted text boxes are sure to be free of other surrounding layout elements. Still, a lot of hard-coded values have to be found by manual measuring and trial and error, after which they are not adjustable to a radical layout change. This is an aspect where rule-based approaches generally fall short of neural networks.
