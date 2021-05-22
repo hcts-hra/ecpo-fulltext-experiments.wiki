@@ -12,3 +12,7 @@ Page Segmentation:
 2. ML-driven Approaches
 
     2.1 [[Fine-tuning eynollah]]
+
+Character Segmentation and Recognition:
+
+1. [[Stats]]
