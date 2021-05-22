@@ -1,7 +1,7 @@
 This wiki documents the process of extracting full text from the 1919–1940 issues of the Republican Chinese entertainment newspaper 晶報 _Jīngbào_.
 
 ---
-Content:
+Page Segmentation:
 
 1. Rule-based Approaches
 
