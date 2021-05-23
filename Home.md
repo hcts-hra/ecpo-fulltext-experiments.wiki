@@ -17,4 +17,4 @@ Character Segmentation and Recognition:
 
 1. [[Ground Truth Stats]]
 
-2. [[NN Experiments]]
+2. [[Building an OCR Classifier]]
