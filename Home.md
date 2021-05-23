@@ -15,6 +15,6 @@ Page Segmentation:
 
 Character Segmentation and Recognition:
 
-1. [[Stats]]
+1. [[Ground Truth Stats]]
 
 2. [[NN Experiments]]
