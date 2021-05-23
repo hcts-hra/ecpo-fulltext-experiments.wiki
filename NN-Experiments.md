@@ -2,6 +2,6 @@ For the sake of small computational cost, the following experimental dataset was
 
 > *since I worked with black content on white background, the operations have to be replaced by their counterparts in the actual implementation, i.e. dilation of black pixels means eroding the white ones.
 
-![](https://raw.githubusercontent.com/exc-asia-and-europe/ecpo-full-text/main/wiki_images/experimental_dataset.png)
+![](https://raw.githubusercontent.com/exc-asia-and-europe/ecpo-full-text/5be5af36034b73eaa1b116bc870974c2484dc685/wiki_images/experimental_dataset.png)
 
 An [inception net](https://pytorch.org/vision/stable/models.html#torchvision.models.inception_v3) version adapted to deal with 1-channel inputs (grayscale instead of RGB) was then trained as a classifier. 
