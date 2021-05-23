@@ -4,7 +4,7 @@ For the sake of small computational cost, the following experimental dataset was
 
 ![](https://raw.githubusercontent.com/exc-asia-and-europe/ecpo-full-text/5be5af36034b73eaa1b116bc870974c2484dc685/wiki_images/experimental_dataset.png)
 
-An [inception net](https://pytorch.org/vision/stable/models.html#torchvision.models.inception_v3) version adapted to deal with 1-channel inputs (grayscale instead of RGB) was then trained for 100 epochs as a classifier. A first glance at the training error looks promising, convergence might not have been reached yet:
+An [inception net](https://pytorch.org/vision/stable/models.html#torchvision.models.inception_v3) version adapted to deal with 1-channel inputs (grayscale instead of RGB) was then trained for 100 epochs as a classifier. A first glance at the training error looks promising, the model quickly converges:
 
 ![](https://raw.githubusercontent.com/exc-asia-and-europe/ecpo-full-text/main/wiki_images/nn_experiments/exp_plot_01.png)
 
