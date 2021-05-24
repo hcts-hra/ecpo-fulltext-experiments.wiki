@@ -16,6 +16,10 @@ A closer look at the training and validation error when training with `batch_siz
 This experiment teaches us the following:
 
 1. The automatic generation and noisification of a character dataset from a font file is an effective and inexpensive approach to obtain large amounts of training data as needed.
-1. The Inception seems suitable for training an OCR classifier with a big number of classes.
+1. The inception net is suitable for training an OCR classifier with a big number of classes.
 2. In order for the validation set to be of any value, it should not be automatically generated along with the training set, but instead be as similar as possible to real test data.
-3. 
+
+The following questions remain open:
+1. How do other hyperparameters like momentum and learning rate influence the training process?
+2. Should the input image be binarized at all? Binarization comes with loss of information which might be fatal for the low-resolution characters in the newspaper. Idea: When applying thresholding for binarization, pixel values above the threshold are set to `255` (white background) as usual, but pixel values below the threshold could keep their actual grayscale value.
+3. The inception net requires an input size of 299x299 px. What effect might modifying the first layer(s) to accept lower resolutions have on performance?
