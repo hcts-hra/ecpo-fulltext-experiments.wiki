@@ -2,16 +2,16 @@ The 4199 unique characters presented at the bottom of this page appear in our [t
 
 The 10 most common characters (excluding punctuation marks) are:
 
-> 一 (3747)
-之 (3379)
-日 (2978)
-的 (2717)
-不 (2227)
-人 (1991)
-有 (1851)
-國 (1799)
-十 (1756)
-在 (1707)
+> 一 (3747)  
+之 (3379)  
+日 (2978)  
+的 (2717)  
+不 (2227)  
+人 (1991)  
+有 (1851)  
+國 (1799)  
+十 (1756)  
+在 (1707)  
 
 Given the time of publishing of _Jīngbào_, one might assume absence of simplified characters which were promulgated in the 1960's, however some simplified characters are merely officialized variants already present before that, like 么, 义, 却 etc. and must thus not be removed.
 
