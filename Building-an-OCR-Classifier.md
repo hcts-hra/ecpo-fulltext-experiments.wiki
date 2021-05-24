@@ -4,8 +4,11 @@ First, some basic experiments on feasibility are conducted. For the sake of smal
 
 ![](https://raw.githubusercontent.com/exc-asia-and-europe/ecpo-full-text/5be5af36034b73eaa1b116bc870974c2484dc685/wiki_images/experimental_dataset.png)
 
-An [inception net](https://pytorch.org/vision/stable/models.html#torchvision.models.inception_v3) version adapted to deal with 1-channel inputs (grayscale instead of RGB) was then trained for 100 epochs as a classifier. A first glance at the training error looks promising, the model quickly converges:
+An [inception net](https://pytorch.org/vision/stable/models.html#torchvision.models.inception_v3) version adapted to deal with 1-channel inputs (grayscale instead of RGB) was then trained for 100 epochs as a classifier. Experiments show e.g. that choosing a suitable batch size is not trivial (`4` = best; `2`, `8` are less good and `14` even worse, `1` doesn't converge at all):
 
-![](https://raw.githubusercontent.com/exc-asia-and-europe/ecpo-full-text/main/wiki_images/nn_experiments/exp_plot_01.png)
+![](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/main/ocr/small_classifier/log_outputs/logs.png)
 
-Next, further experiments will include the validation set.
+A closer look at the training and validation error when training with `batch_size=4` demonstrates the effects of a very easy validation set: 1. The validation error is even lower than the training error, which is due to the training set also containing "strong" noise and thus being harder.
+2. The validation accuracy (% of correctly predicted among 256 images) reaches 100 % after 23 epochs.
+
+![](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/main/ocr/small_classifier/log_outputs/b4_logs.png) 
