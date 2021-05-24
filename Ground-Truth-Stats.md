@@ -1,5 +1,18 @@
 The 4199 unique characters presented at the bottom of this page appear in our [text ground truth](https://github.com/exc-asia-and-europe/ecpo/tree/master/jingbao/1939/04). They are sorted by their Unicode point. The vast majority is from the [CJK Unified Ideographs](https://en.wikipedia.org/wiki/CJK_Unified_Ideographs_(Unicode_block)) block, but also 10 glyphs from [Extension A](https://en.wikipedia.org/wiki/CJK_Unified_Ideographs_Extension_A) (㗖, 㜬, 㪅, 㫺, 㬎, 㷼, 㽞, 䙷, 䛡, 䝿) and 20 glyphs from [Extension B](https://en.wikipedia.org/wiki/CJK_Unified_Ideographs_Extension_B) (last 20 at the bottom) are included.
 
+The 10 most common characters (excluding punctuation marks) are:
+
+> 一 (3747)
+> 之 (3379)
+> 日 (2978)
+> 的 (2717)
+> 不 (2227)
+> 人 (1991)
+> 有 (1851)
+> 國 (1799)
+> 十 (1756)
+> 在 (1707)
+
 Given the time of publishing of _Jīngbào_, one might assume absence of simplified characters which were promulgated in the 1960's, however some simplified characters are merely officialized variants already present before that, like 么, 义, 却 etc. and must thus not be removed.
 
 Of the 2000 most common characters according to [this dataset](http://technology.chtsai.org/charfreq/sorted.html), the following 54 characters don't appear in our ground truth:
