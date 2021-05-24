@@ -9,6 +9,13 @@ An [inception net](https://pytorch.org/vision/stable/models.html#torchvision.mod
 ![](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/main/ocr/small_classifier/log_outputs/logs.png)
 
 A closer look at the training and validation error when training with `batch_size=4` demonstrates the effects of a very easy validation set: 1. The validation error is even lower than the training error, which is due to the training set also containing "strong" noise and thus being harder.
-2. The validation accuracy (% of correctly predicted among 256 images) reaches 100 % after 23 epochs.
+2. The validation accuracy (% of correctly predicted among 256 images) reaches 100 % after 23 epochs with validation error approaching zero, suggesting overfitting.
 
-![](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/main/ocr/small_classifier/log_outputs/b4_logs.png) 
+![](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/main/ocr/small_classifier/log_outputs/b4_logs.png)
+
+This experiment teaches us the following:
+
+1. The automatic generation and noisification of a character dataset from a font file is an effective and inexpensive approach to obtain large amounts of training data as needed.
+1. The Inception seems suitable for training an OCR classifier with a big number of classes.
+2. In order for the validation set to be of any value, it should not be automatically generated along with the training set, but instead be as similar as possible to real test data.
+3. 
