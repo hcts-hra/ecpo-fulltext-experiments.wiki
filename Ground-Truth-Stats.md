@@ -4,7 +4,7 @@ Given the time of publishing of _Jīngbào_, one might assume absence of simplif
 
 Of the 2000 most common characters according to [this dataset](http://technology.chtsai.org/charfreq/sorted.html), the following 54 characters don't appear in our ground truth:
 
-> '丌', '傻', '凰', '咦', '咪', '咬', '咱', '唬', '啥', '啪', '喔', '喵', '嗨', '嗯', '嘛', '嘿', '囉', '圾', '垃', '壢', '娃', '寞', '峰', '嵐', '弘', '弦', '彥', '搞', '撐', '旭', '棋', '椰', '楓', '濤', '烤', '獅', '玫', '瑰', '痴', '盃', '矛', '穹', '糕', '糟', '綜', '蛙', '蜂', '蠍', '裡', '証', '鍵', '霹', '靂', '魅'
+> 丌, 傻, 凰, 咦, 咪, 咬, 咱, 唬, 啥, 啪, 喔, 喵, 嗨, 嗯, 嘛, 嘿, 囉, 圾, 垃, 壢, 娃, 寞, 峰, 嵐, 弘, 弦, 彥, 搞, 撐, 旭, 棋, 椰, 楓, 濤, 烤, 獅, 玫, 瑰, 痴, 盃, 矛, 穹, 糕, 糟, 綜, 蛙, 蜂, 蠍, 裡, 証, 鍵, 霹, 靂, 魅
 
 While some of these characters are more common in spoken Mandarin (e.g. '嗨' "hi", '嘿' "hey", '囉' _luo_ (signaling friendly tone), 嗯 _ǹ_ (signaling agreement)), others are likely to appear in other parts of the corpus (e.g. '棋' "chess", '蜂' "bee"
 
