@@ -1,6 +1,6 @@
 The 4199 unique characters presented at the bottom of this page appear in our [text ground truth](https://github.com/exc-asia-and-europe/ecpo/tree/master/jingbao/1939/04). They are sorted by their Unicode point. The vast majority is from the [CJK Unified Ideographs](https://en.wikipedia.org/wiki/CJK_Unified_Ideographs_(Unicode_block)) block, but also 10 glyphs from [Extension A](https://en.wikipedia.org/wiki/CJK_Unified_Ideographs_Extension_A) (㗖, 㜬, 㪅, 㫺, 㬎, 㷼, 㽞, 䙷, 䛡, 䝿) and 20 glyphs from [Extension B](https://en.wikipedia.org/wiki/CJK_Unified_Ideographs_Extension_B) (last 20 at the bottom) are included.
 
-The 10 most common characters (excluding punctuation marks) are:
+The 10 most common characters – excluding punctuation marks – are (absolute frequency in brackets):
 
 > 一 (3747)  
 之 (3379)  
