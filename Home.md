@@ -13,8 +13,8 @@ Page Segmentation:
 
     2.1 [[Fine-tuning eynollah]]
 
-Character Segmentation and Recognition:
+Building an OCR Classifier:
 
 1. [[Ground Truth Stats]]
 
-2. [[Building an OCR Classifier]]
+2. [[First Experiments]]
