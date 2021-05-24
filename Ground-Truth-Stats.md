@@ -13,7 +13,7 @@ Below are the 10 most common characters excluding punctuation marks and space ch
 十 (1756, 8.70)  
 在 (1707, 9.36)  
 
-As can be seen, they almost make up for 10 % of the whole corpus.
+As can be seen, they almost make up for 10 % of the whole corpus. The top 100 characters amount to 36.02 %.
 
 Of the 2000 most common characters according to [this dataset](http://technology.chtsai.org/charfreq/sorted.html), the following 54 characters don't appear in our ground truth:
 
