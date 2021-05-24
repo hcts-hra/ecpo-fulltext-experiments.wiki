@@ -2,16 +2,20 @@ The 4199 unique characters presented at the bottom of this page appear in our [t
 
 Below are the 10 most common characters excluding punctuation marks and space characters (absolute frequency and cumulative relative frequency (%) in brackets):
 
-> 一 (3747, 1.43)  
-之 (3379, 2.71)  
-日 (2978, 3.84)  
-的 (2717, 4.88)  
-不 (2227, 5.72)  
-人 (1991, 6.48)  
-有 (1851, 7.19)  
-國 (1799, 7.87)  
-十 (1756, 8.54)  
+> 1. 一 (3747, 1.45)  
+2. 之 (3379, 2.76)  
+3. 日 (2978, 3.91)  
+4. 的 (2717, 4.97)  
+5. 不 (2227, 5.83)  
+6. 人 (1991, 6.60)  
+7. 有 (1851, 7.32)  
+8. 國 (1799, 8.01)  
+9. 十 (1756, 8.70)  
+10. 在 (1707, 9.36)  
+
 在 (1707, 9.19)  
+
+As can be seen, they almost make up for 10 % of the whole corpus.
 
 Of the 2000 most common characters according to [this dataset](http://technology.chtsai.org/charfreq/sorted.html), the following 54 characters don't appear in our ground truth:
 
