@@ -1,4 +1,4 @@
-As described at the end of the [[last section|First Experiments]], there is a dire need for a validation set containing character images from the corpus. Their extraction was approached from manually cropped rectangular text blocks. After binarization, horizontal and vertical projection profiles are computed for skew correction.
+As described at the end of the [[last section|First Experiments]], there is a dire need for a validation set containing character images from the corpus. Their extraction was approached by manually cropping text blocks that are part of folds annotated in the [text ground truth](https://github.com/exc-asia-and-europe/ecpo/tree/master/jingbao/1939/04). After binarization, horizontal and vertical projection profiles are computed for skew correction.
 
 ![](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/main/wiki_images/character_extraction/projections.png)
 
@@ -11,3 +11,7 @@ If horizontal projection profiles are computed column-wise, this seems to solve 
 
 ![](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/main/wiki_images/character_extraction/borders-03.png)  
 ![](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/main/wiki_images/character_extraction/borders-49.png)
+
+The solution is a hybrid approach that computes horizontal projections both globally and locally. It then uses the global profile as a backbone and corrects the per-column separation if the local projection yields a separator within proximity defined by a threshold (7 px).  This solves most of the problematic cases and outputs a grid that can easily be mapped to the text ground truth.
+
+![](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/main/wiki_images/character_extraction/hybrid-03.png)
