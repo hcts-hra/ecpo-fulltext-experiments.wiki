@@ -18,3 +18,5 @@ Building an OCR Classifier:
 1. [[Ground Truth Stats]]
 
 2. [[First Experiments]]
+
+3. [[Extracting Character Images]]
