@@ -1,4 +1,4 @@
-As described at the end of the [[last section|First Experiments]], there is a dire need for a validation set containing character images from the corpus. Their extraction was approached by manually cropping text blocks that are part of folds annotated in the [text ground truth](https://github.com/exc-asia-and-europe/ecpo/tree/master/jingbao/1939/04). After binarization, horizontal and vertical projection profiles are computed for skew correction.
+As described at the end of the [[last section|First Experiments]], there is a dire need for a validation set containing character images from the corpus. Their extraction was approached by manually cropping text blocks that are part of folds annotated in the [text ground truth](https://github.com/exc-asia-and-europe/ecpo/tree/master/jingbao/1939/04). After binarization, horizontal and vertical projection profiles are computed for [skew correction](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/fb3cb276f420cd2a8b236926bae0b3bbe2e9e7a7/ocr/annotated_crops/extract_character_images.py#L10).
 
 ![](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/main/wiki_images/character_extraction/projections.png)
 
