@@ -14,5 +14,7 @@ If horizontal projection profiles are computed column-wise, this seems to solve 
 
 The [solution](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/fb3cb276f420cd2a8b236926bae0b3bbe2e9e7a7/ocr/annotated_crops/extract_character_images.py#L99) is a hybrid approach that computes horizontal projections both globally and locally. It then uses the global profile as a backbone and corrects the per-column separation if the local per-column horizontal projection yields a separator within proximity defined by a threshold (e.g. `6 px`).  After fine-tuning the parameters*, this solves all problematic cases I could manually find and outputs a grid that can easily be mapped to the text ground truth.
 
+> *the threshold within which the adjustment described above is allowed; the prominence and minimum distances between peaks in the projection profiles; the RLSA-threshold for emphasizing character locations vs. gaps before computing the local projection profile; the threshold for [better binarization](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/fb3cb276f420cd2a8b236926bae0b3bbe2e9e7a7/ocr/annotated_crops/extract_character_images.py#L56)
+
 ![](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/main/wiki_images/character_extraction/hybrid-03.png)
 ![](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/main/wiki_images/character_extraction/hybrid-49.png)
