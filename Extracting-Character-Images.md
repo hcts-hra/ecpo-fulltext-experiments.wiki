@@ -7,7 +7,7 @@ The same profiles can be used to build a grid, which works well in many cases si
 ![](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/main/wiki_images/character_extraction/grid-03.png)  
 ![](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/main/wiki_images/character_extraction/grid-49.png)
 
-If horizontal projection profiles are computed column-wise, this seems to solve the problem (second image, third row looks better now) but causes other problems where characters contain white space (first image, third column: the character 二 is split up, second image, eighth column: ):
+If horizontal projection profiles are computed column-wise, this seems to solve the problem (second image, third row looks better now) but causes other problems where characters contain white space (first image, third column: the character 二 is split up; second image, eighth column: the character 主 is spit up):
 
 ![](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/main/wiki_images/character_extraction/borders-03.png)  
 ![](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/main/wiki_images/character_extraction/borders-49.png)
