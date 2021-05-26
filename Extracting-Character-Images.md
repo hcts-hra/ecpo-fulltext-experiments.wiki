@@ -12,7 +12,7 @@ If horizontal projection profiles are computed column-wise, this seems to solve 
 ![](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/main/wiki_images/character_extraction/borders-03.png)  
 ![](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/main/wiki_images/character_extraction/borders-49.png)
 
-The [solution](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/main/ocr/annotated_crops/extract_character_images.py) is a hybrid approach that computes horizontal projections both globally and locally. It then uses the global profile as a backbone and corrects the per-column separation if the local per-column horizontal projection yields a separator within proximity defined by a threshold (e.g. `6 px`).  After fine-tuning the parameters*, this solves all problematic cases I could manually find and outputs a grid that can easily be mapped to the text ground truth.
+The [solution](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/fb3cb276f420cd2a8b236926bae0b3bbe2e9e7a7/ocr/annotated_crops/extract_character_images.py#L99) is a hybrid approach that computes horizontal projections both globally and locally. It then uses the global profile as a backbone and corrects the per-column separation if the local per-column horizontal projection yields a separator within proximity defined by a threshold (e.g. `6 px`).  After fine-tuning the parameters*, this solves all problematic cases I could manually find and outputs a grid that can easily be mapped to the text ground truth.
 
 ![](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/main/wiki_images/character_extraction/hybrid-03.png)
 ![](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/main/wiki_images/character_extraction/hybrid-49.png)
