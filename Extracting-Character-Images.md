@@ -15,3 +15,4 @@ If horizontal projection profiles are computed column-wise, this seems to solve 
 The solution is a hybrid approach that computes horizontal projections both globally and locally. It then uses the global profile as a backbone and corrects the per-column separation if the local projection yields a separator within proximity defined by a threshold (7 px).  This solves most of the problematic cases and outputs a grid that can easily be mapped to the text ground truth.
 
 ![](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/main/wiki_images/character_extraction/hybrid-03.png)
+![](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/main/wiki_images/character_extraction/hybrid-49.png)
