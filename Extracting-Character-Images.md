@@ -26,3 +26,5 @@ As long as the grid layout is being adhered to, this approach is robust enough t
 However, any inconsistency in the grid will render the method unusable:
 
 ![](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/main/wiki_images/character_extraction/hybrid_broken_layout.jpg)
+
+The indentation has to be dealt with manually by adding "empty" characters to the annotation in the position of the corresponding slots. Other than that, the method entirely relies on correct annotation. Missing lines are easily detected as this will cause the no. of detected columns in the image to surpass the no. of lines in the corresponding annotation. Missing characters within a line are not automatically detected and would cause the character assignment to shift by one slot (disastrous!), so annotations have to be double-checked. Wrong characters (e.g. in the sparse layout example above 莫 _mò_ was accidentally mis-annotated as 墨 _mò_; 侖 was wrongly annotated as 倫) are hard to be detected and will unavoidably lead to lower accuracy.
