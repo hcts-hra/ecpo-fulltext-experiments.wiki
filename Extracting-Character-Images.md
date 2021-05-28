@@ -23,6 +23,6 @@ As long as the grid layout is being adhered to, this approach is robust enough t
 
 ![](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/main/wiki_images/character_extraction/difficult_layout.png)
 
-However, any inconsistency in the grid will break it:
+However, any inconsistency in the grid will render the method unusable:
 
 ![](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/main/wiki_images/character_extraction/hybrid_broken_layout.jpg)
