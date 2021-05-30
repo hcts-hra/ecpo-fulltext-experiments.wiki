@@ -1,10 +1,20 @@
-First, some basic experiments on feasibility are conducted, which can be reproduced by running [this code](https://github.com/exc-asia-and-europe/ecpo-full-text/tree/main/ocr/small_classifier). For the sake of small computational cost, the following experimental dataset was created: 256 character images from the [Song](https://en.wikipedia.org/wiki/Ming_(typefaces)) typeface of the [CNS11643 font set](https://data.gov.tw/dataset/5961) were extracted as png images and resized to 299x299 pixels. Inspired by an (equally scaled up) binarized image of a character cropped from the actual newspaper scans (green box in the top-right corner), randomized noise in three levels of intensity was added by random "peppering" and subsequently dilating, closing and opening* the image. Of the 15 images (5 per noise level), one image with medium noise is held out as validation data (marked in red below).
+First, some basic experiments on feasibility are conducted, which can be reproduced by running [this code](https://github.com/exc-asia-and-europe/ecpo-full-text/tree/main/ocr/small_classifier).
+
+### Data
+
+For the sake of small computational cost, the following experimental dataset was created: 256 character images from the [Song](https://en.wikipedia.org/wiki/Ming_(typefaces)) typeface of the [CNS11643 font set](https://data.gov.tw/dataset/5961) were extracted as png images and resized to 299x299 pixels. Inspired by an (equally scaled up) binarized image of a character cropped from the actual newspaper scans (green box in the top-right corner), randomized noise in three levels of intensity was added by random "peppering" and subsequently dilating, closing and opening* the image. Of the 15 images (5 per noise level), one image with medium noise is held out as validation data (marked in red below).
 
 > *since I worked with black content on white background, the operations have to be replaced by their counterparts in the actual implementation, i.e. dilation of black pixels means eroding the white ones.
 
 ![](https://raw.githubusercontent.com/exc-asia-and-europe/ecpo-full-text/5be5af36034b73eaa1b116bc870974c2484dc685/wiki_images/experimental_dataset.png)
 
-An [inception net](https://pytorch.org/vision/stable/models.html#torchvision.models.inception_v3) version adapted to deal with 1-channel inputs (grayscale instead of RGB) was then trained for 100 epochs as a classifier. Experiments show e.g. that choosing a suitable batch size is not trivial (`4` = best; `2`, `8` are less good and `14` even worse; `1` doesn't converge at all):
+### Network Architecture
+
+Since [inception net](https://arxiv.org/abs/1512.00567) has proven to work well for HCCR (hand-written Chinese character recognition), e.g. in [this paper](https://www.researchgate.net/publication/325056786_Chinese_Characters_Recognition_from_Screen-Rendered_Images_Using_Inception_Deep_Learning_Architecture), I adapted it to deal with 1-channel inputs (grayscale instead of RGB) and trained for 100 epochs as a classifier on the experimental 256 character dataset described above. The original architecture features a stride of `2` in multiple layers, leading to substantial dimension reduction in the `299x299` input as can be seen [here](https://pytorch.org/assets/images/inception_v3.png) (the jumps from `299x299` to `149x149`, from `147x147` to `73x73` and from `71x71` to `35x35`). Setting stride to `1` in these cases allows for an input image of size `45x45` instead of `299x299` without decreasing the number of parameters. However, experiments show that the model learns better without these modifications and scaling low-resolution images up to `299x299` instead:
+
+
+
+Experiments also show that choosing a suitable batch size is not trivial (`4` = best; `2`, `8` are less good and `14` even worse; `1` doesn't converge at all):
 
 ![](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/main/ocr/small_classifier/log_outputs/logs.png)
 
@@ -12,6 +22,8 @@ A closer look at the training and validation error when training with `batch_siz
 2. The validation accuracy (% of correctly predicted among 256 images) reaches 100 % after 23 epochs with validation error approaching zero, suggesting overfitting.
 
 ![](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/main/ocr/small_classifier/log_outputs/b4_logs.png)
+
+# Conclusion
 
 This experiment teaches us the following:
 
