@@ -29,7 +29,7 @@ Finally, a quick comparison to the [GoogleNet](https://arxiv.org/abs/1409.4842) 
 
 ![](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/main/ocr/small_classifier/log_outputs/inception_vs_googlenet_times.png)
 
-# Conclusion
+### Conclusion
 
 This experiment teaches us the following:
 
