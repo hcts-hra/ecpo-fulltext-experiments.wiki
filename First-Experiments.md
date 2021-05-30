@@ -25,7 +25,7 @@ A closer look at the training and validation error when training with `batch_siz
 
 ![](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/main/ocr/small_classifier/log_outputs/b4_logs.png)
 
-Finally, a quick comparison to the [GoogleNet](https://arxiv.org/abs/1409.4842) architecture was done. In its adaption for grayscale images, GoogleNet has 5,857,057 trainable parameters, while Inception V3 has 22,311,585. This, on the one hand, means that GoogleNet converges a lot faster, reaching a 100% accuracy on the (very easy) validation set after only 20 min of training (vs. 69 min for the inception net, see plot below), but might also entail performance loss on a harder validation set due to fewer parameters.
+Finally, a quick comparison to the [GoogleNet](https://arxiv.org/abs/1409.4842) architecture was done. In its adaption for grayscale images, GoogleNet has 5,857,057 trainable parameters, while Inception V3 has 22,311,585. This on the one hand means that GoogleNet converges a lot faster, reaching a 100% accuracy on the (very easy) validation set after only 20 min of training (vs. 69 min for the inception net, see plot below), but on the other hand fewer parameters might also entail performance loss on a harder validation set.
 
 ![](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/main/ocr/small_classifier/log_outputs/inception_vs_googlenet_times.png)
 
