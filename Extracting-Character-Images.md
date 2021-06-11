@@ -27,4 +27,15 @@ However, any inconsistency in the grid will render the method unusable:
 
 ![](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/main/wiki_images/character_extraction/hybrid_broken_layout.jpg)
 
-The indentation has to be dealt with manually by adding "empty" characters to the annotation in the position of the corresponding slots. Other than that, the method entirely relies on correct annotation. Missing lines are easily detected as this will cause the no. of detected columns in the image to surpass the no. of lines in the corresponding annotation. Missing characters within a line are not automatically detected and would cause the character assignment to shift by one slot (disastrous!), so annotations have to be double-checked. Wrong characters (e.g. in the sparse layout example above 莫 _mò_ was accidentally mis-annotated as 墨 _mò_ and 侖 _lún_ was wrongly annotated as 倫 _lún_) are hard to be detected and will unavoidably lead to lower accuracy.
+The indentation has to be dealt with manually by adding "empty" characters to the annotation in the position of the corresponding slots. Other than that, the method entirely relies on correct annotation. Missing lines are easily detected as this will cause the no. of detected columns in the image to surpass the no. of lines in the corresponding annotation. Missing or extra characters within a line are not automatically detected and would cause the character assignment to shift by one slot (disastrous!), so annotations have to be double-checked. Wrong or swapped characters that don't affect the line length (e.g. in the sparse layout example above 莫 _mò_ was accidentally mis-annotated as 墨 _mò_ and 侖 _lún_ was wrongly annotated as 倫 _lún_) are hard to be detected and will unavoidably lead to lower accuracy.
+
+During the process of extracting images of single characters, the following method is used for normalization and contrast enhancing:
+
+1. Globally (for the whole crop): Employ adaptive thresholding: Every pixel whose value is bigger (= brighter) than the average of a surrounding `7x7`-kernel (called "threshold" below) is set to 255 (white). Separately, every pixel whose value is bigger (= brighter) than the median of the image is set to 255. Every other pixel keeps its grey value. Choosing the median arises from the supposition that there are more background pixels than content pixels. 
+2. Locally (after cropping rectangles containing one character each): Ignoring white pixels, linearly rescale pixel values from `[min_val,threshold]` to `[0,255]`. `min_val` refers to the darkest pixel in the image. This allows for very lightly printed characters to appear stronger and have the foreground more strongly separated from the background, as the character 當 in this example:
+
+    ![](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/main/wiki_images/character_extraction/%E7%95%B6_light_print_example.png)
+
+After manually cropping 637 grid-consistent text blocks and assigning the corresponding section of the ground truth text to it, the above method yields 72,246 images of 3086 unique characters. A 70-30 train-dev split (of entire crops, not single character images), yields these train images of e.g. the character 當:
+
+![](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/main/wiki_images/character_extraction/samples_%E7%95%B6.png)
