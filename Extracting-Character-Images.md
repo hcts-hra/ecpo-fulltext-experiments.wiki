@@ -31,7 +31,7 @@ The indentation has to be dealt with manually by adding "empty" characters to th
 
 During the process of extracting images of single characters, the following method is used for normalization and contrast enhancing:
 
-1. Globally (for the whole crop): Employ adaptive thresholding: Every pixel whose value is bigger (= brighter) than the average of a surrounding `7x7`-kernel (called "threshold" below) is set to 255 (white). Separately, every pixel whose value is bigger (= brighter) than the median of the image is set to 255. Every other pixel keeps its grey value. Choosing the median arises from the supposition that there are more background pixels than content pixels. 
+1. Globally (for the whole crop): Employ adaptive thresholding: Every pixel whose value is bigger (= brighter) than the average of a surrounding `7x7`-kernel is set to 255 (white). Separately, every pixel whose value is bigger (= brighter) than the median of the image (called "threshold" below) is set to 255. Every other pixel keeps its grey value. Choosing the median arises from the supposition that there are more background pixels than content pixels. 
 2. Locally (after cropping rectangles containing one character each): Ignoring white pixels, linearly rescale pixel values from `[min_val,threshold]` to `[0,255]`. `min_val` refers to the darkest pixel in the image. This allows for very lightly printed characters to appear stronger and have the foreground more strongly separated from the background, as the character 當 in this example:
 
     ![](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/main/wiki_images/character_extraction/%E7%95%B6_light_print_example.png)
