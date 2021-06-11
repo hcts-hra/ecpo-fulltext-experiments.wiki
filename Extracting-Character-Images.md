@@ -38,4 +38,4 @@ During the process of extracting images of single characters, the following meth
 
 After manually cropping 637 grid-consistent text blocks and assigning the corresponding section of the ground truth text to it, the above method yields 72,246 images of 3086 unique characters. A 70-30 train-dev split (of entire crops, not single character images), yields these train images of e.g. the character 當:
 
-![](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/main/wiki_images/character_extraction/samples_%E7%95%B6.png)
+![](https://raw.githubusercontent.com/exc-asia-and-europe/ecpo-full-text/main/wiki_images/character_extraction/samples_%E7%95%B6.png)
