@@ -1,4 +1,4 @@
-As described at the end of the [[last section|First Experiments]], there is a dire need for a validation set containing character images from the corpus. Their extraction was approached by manually cropping text blocks that are part of folds annotated in the [text ground truth](https://github.com/exc-asia-and-europe/ecpo/tree/master/jingbao/1939/04). After binarization, horizontal and vertical projection profiles are computed for [skew correction](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/fb3cb276f420cd2a8b236926bae0b3bbe2e9e7a7/ocr/annotated_crops/extract_character_images.py#L10).
+In order to train and evaluate an OCR classifier, there is a dire need for a dataset containing labeled character images from the corpus. Their extraction is approached by manually cropping text blocks that are part of folds annotated in the [text ground truth](https://github.com/exc-asia-and-europe/ecpo/tree/master/jingbao/1939/04). After binarization, horizontal and vertical projection profiles are computed for [skew correction](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/fb3cb276f420cd2a8b236926bae0b3bbe2e9e7a7/ocr/annotated_crops/extract_character_images.py#L10).
 
 ![](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/main/wiki_images/character_extraction/projections.png)
 
@@ -7,14 +7,14 @@ The same profiles can be used to build a grid, which works well in many cases si
 ![](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/main/wiki_images/character_extraction/grid-03.png)  
 ![](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/main/wiki_images/character_extraction/grid-49.png)
 
-If horizontal projection profiles are computed column-wise, this seems to solve the problem (second image, third row looks better now) but causes other problems where characters contain white space (first image, third column from the left: the character 二 is split up; second image, eighth column: the character 主 is spit up):
+Computing horizontal projection profiles column-wise and not for the whole crop seems to solve the problem (second image, third row looks better now) but causes other problems where characters contain white space (first image, third column from the left: the character 二 is split up; second image, eighth column: the character 主 is spit up):
 
 ![](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/main/wiki_images/character_extraction/borders-03.png)  
 ![](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/main/wiki_images/character_extraction/borders-49.png)
 
 The [solution](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/fb3cb276f420cd2a8b236926bae0b3bbe2e9e7a7/ocr/annotated_crops/extract_character_images.py#L99) is a hybrid approach that computes horizontal projections both globally and locally. It then uses the global profile as a backbone and corrects the per-column separation if the local per-column horizontal projection yields a separator within proximity defined by a threshold (e.g. `6 px`).  After fine-tuning the parameters*, this solves almost all problematic cases I could manually find and outputs a grid that can easily be mapped to the text ground truth.
 
-> *the threshold within which the adjustment described above is allowed; the prominence and minimum distances between peaks in the projection profiles; the RLSA-threshold for emphasizing character locations vs. gaps before computing the local projection profile; the threshold for [better binarization](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/fb3cb276f420cd2a8b236926bae0b3bbe2e9e7a7/ocr/annotated_crops/extract_character_images.py#L56)
+> *the threshold within which the adjustment described above is allowed; the prominence and minimum distances between peaks in the projection profiles; the RLSA-threshold for emphasizing character locations vs. gaps before computing the local projection profile; the offset constant for [better binarization](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/fb3cb276f420cd2a8b236926bae0b3bbe2e9e7a7/ocr/annotated_crops/extract_character_images.py#L56)
 
 ![](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/main/wiki_images/character_extraction/hybrid-03.png)  
 ![](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/main/wiki_images/character_extraction/hybrid-49.png)
