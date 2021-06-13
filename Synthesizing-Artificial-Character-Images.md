@@ -20,6 +20,8 @@ The process to synthesize character images whose distribution is as similar as p
     </ol>
     <li>Join the result and the previously extracted vertical lines back together using bitwise AND.</li>
   </ol>
-  <li>Blur the image once more.</li>
-  <li>Apply <a href="https://gist.github.com/chsasank/4d8f68caf01f041a6453e67fb30f8f5a">elastic transformation</a> (hardly visible in the above example.</li>
+  <li>Blur the image once more. Additionally, the brightness can be randomly increased or decreased before (not done in the above example image). After, linearly rescale pixel values to cover the whole range from 0 to 255, just like the real-life images.</li>
+  <li>Apply randomized <a href="https://gist.github.com/chsasank/4d8f68caf01f041a6453e67fb30f8f5a">elastic transformation</a> (hardly visible in the above example).</li>
 </ol>
+
+Since adding padding to the real-life images (as described [[here|https://github.com/exc-asia-and-europe/ecpo-full-text/wiki/Extracting-Character-Images#finalparagraph]]
