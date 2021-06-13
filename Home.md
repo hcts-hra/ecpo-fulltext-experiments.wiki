@@ -20,3 +20,5 @@ Building an OCR Classifier:
 2. [[First Experiments]]
 
 3. [[Extracting Character Images]]
+
+4. [[Synthesizing Artificial Character Images]]
