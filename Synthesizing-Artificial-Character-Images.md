@@ -26,6 +26,6 @@ The process to synthesize character images whose distribution is as similar as p
 
 Adding padding to the real-life images to make them squared causes the characters to be off-centered (see [[here|https://github.com/exc-asia-and-europe/ecpo-full-text/wiki/Extracting-Character-Images#finalparagraph]]) as well as some size incoherence after resizing them to a consistent input size needed for the CNN. In order to imitate this, randomized padding and resizing is applied to the synthetic character images as well.
 
-Finally, randomizing (1) the number of iterations for the morphological operations in step c., (2) the kernel size for blurring in step f. and (3) the value for increasing/decreasing the brightness in step f., we obtain the following output. The upper half are 91 random samples created using the algorithm described above, the lower half are the 91 training images of the same character for comparison:
+Finally, randomizing (1) the number of iterations for the morphological operations in step c., (2) the kernel size for blurring in step f. and (3) the value for increasing/decreasing the brightness in step f., we obtain the following output. The upper half are 91 random samples created using the algorithm described above from a single png image of the character 當, the lower half are the 91 training images of the same character for comparison:
 
 ![](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/main/wiki_images/character_extraction/comparison_artificial_rl.png)
