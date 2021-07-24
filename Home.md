@@ -22,3 +22,5 @@ Building an OCR Classifier:
 3. [[Extracting Character Images]]
 
 4. [[Synthesizing Artificial Character Images]]
+
+5. [[OCR Correction Using Language Models]]
