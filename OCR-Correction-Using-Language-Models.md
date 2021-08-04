@@ -44,3 +44,7 @@ As can be seen, in many cases the BERT model predicts the correct candidate in t
 ### _t_
 
 Since applying the softmax to the logit outputs of the OCR model results in very high confidence scores for most predictions (> 0.9999), we employ the log softmax. As we compute the difference between the scores of the top 1 and the top 2 candidate, this is equivalent to using the raw logits. (The log softmax substracts a constant from every value: log(exp(x) / ∑(exp(x))) = x − log(∑(exp(x))). Therefore, the difference between two logit values stays the same.)
+
+Using the validation set to compare the top-1-top-2 logit difference for correct and wrong predictions (whereby a "correct prediction" means that the top 1 candidate is equal to the gold character), we can see that there's a rather clear tendency congruent with the intuition that right predictions show higher confidence:
+
+![](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/main/wiki_images/ocr_correction/histograms_logit_difference.png)
