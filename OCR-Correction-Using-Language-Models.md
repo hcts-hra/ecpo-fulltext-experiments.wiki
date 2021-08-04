@@ -40,3 +40,7 @@ original sequence: "太平場及神岡潰退 、日軍被擊斃者六百人、�
 ```
 
 As can be seen, in many cases the BERT model predicts the correct candidate in the top position (`0`) and there are only few cases where it is not found at all (`N`). We thus assume that, enough correct context provided, a BERT model could reliably improve OCR output if the search space is restricted to top _k_ OCR model candidates. In order not to "mis-correct" right OCR predictions (95% of all predictions), we separate right from wrong predictions by setting a threshold _t_ for the difference in the confidence score of the top 1 and top 2 OCR candidate. This section will go into how we select _k_ and _t_.
+
+### _t_
+
+Since applying the softmax to the logit outputs of the OCR model results in very high confidence scores for most predictions (> 0.9999), we employ the log softmax. As we compute the difference between the scores of the top 1 and the top 2 candidate, this is equivalent to using the raw logits. (The log softmax substracts a constant from every value: log(exp(x) / ∑(exp(x))) = x − log(∑(exp(x))). Therefore, the difference between two logit values stays the same.)
