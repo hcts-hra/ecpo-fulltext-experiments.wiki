@@ -36,5 +36,6 @@ original sequence: "太平場及神岡潰退 、日軍被擊斃者六百人、�
  聯: 0 – 聯 1.0 國 0.0 新 0.0 華 0.0 電 0.0 東 0.0 僑 0.0 洲 0.0 文 0.0 雜 0.0 
  電: 1 – 社 0.73 電 0.17 報 0.07 網 0.01 早 0.01 文 0.0 刊 0.0 晚 0.0 訊 0.0 通 0.0 
  ）: 0 – ） 0.93 ) 0.05 〕 0.0 ： 0.0 、 0.0 : 0.0 。 0.0 ， 0.0 」 0.0 稱 0.0 
-
 ```
+
+As can be seen, in many cases the BERT model predicts the correct candidate in the top position (`0`) and there are only few cases where it is not found at all (`None`). We thus assume that, enough correct context provided, a BERT model could reliably improve OCR output if the search space is restricted to top _k_ OCR model candidates. In order not to "mis-correct" right OCR predictions (95% of all predictions), we separate right from wrong predictions by setting a threshold _t_ for the difference in the confidence score of the top 1 and top 2 OCR candidate. This section will go into how we select _k_ and _t_.
