@@ -39,7 +39,7 @@ original sequence: "太平場及神岡潰退 、日軍被擊斃者六百人、�
 
 ```
 
-As can be seen, in many cases the BERT model predicts the correct candidate in the top position (`0`) and there are only few cases where it is not found at all (`N`). We thus assume that, enough correct context provided, a BERT model could reliably improve OCR output if the search space is restricted to top _k_ OCR model candidates. In order not to "mis-correct" right OCR predictions (95% of all predictions), we separate right from wrong predictions by setting a threshold _t_ for the difference in the confidence score of the top 1 and top 2 OCR candidate. This section will go into how we select _k_ and _t_.
+As can be seen, in many cases the BERT model predicts the correct candidate in the top position (`0`) and there are only few cases where it is not found at all (`N`). We thus assume that, enough correct context provided, a BERT model could reliably improve OCR output if the search space is restricted to top _k_ OCR model candidates. In order not to "mis-correct" right OCR predictions (95% of all predictions), we aim to separate right from wrong predictions by setting a threshold _t_ for the difference in the confidence score of the top 1 and top 2 OCR candidate. This section will go into how we select _k_ and _t_.
 
 ### _t_
 
@@ -48,3 +48,7 @@ Since applying the softmax to the logit outputs of the OCR model results in very
 Using the validation set to compare the top-1-top-2 logit difference for correct and wrong predictions (whereby a "correct prediction" means that the top 1 candidate is equal to the gold character), we can see that there's a rather clear tendency congruent with the intuition that right predictions show higher confidence (bin size = 0.02):
 
 ![](https://github.com/exc-asia-and-europe/ecpo-full-text/blob/main/wiki_images/ocr_correction/histograms_logit_difference.png)
+
+One might aim for a _t_ as low as 3 or 4, but choosing a higher value could be justified by the fact that characters correctly recognized by the OCR model are not necessarily going to be "mis-corrected" if forwarded to the LM due to a confidence lower than _t_, while characters wrongly predicted by the OCR model won't ever get the chance of being corrected by the LM if _t_ is chosen too low. 
+
+An important issue to consider is whether to replace tokens corrected by the LM immediately (which would cause them to influence the next LM correction within the same sequence) or collect replacements suggested by the LM and collectively replace them after all the low-confidence characters of the whole sequence have been iterated over.
