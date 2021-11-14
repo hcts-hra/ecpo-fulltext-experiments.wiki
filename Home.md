@@ -13,6 +13,10 @@ Page Segmentation:
 
     2.1 [[Fine-tuning eynollah]]
 
+Character Segmentation Using HRCenterNet
+
+1. [[The MTHv2 Dataset]]
+
 Building an OCR Classifier:
 
 1. [[Ground Truth Stats]]
