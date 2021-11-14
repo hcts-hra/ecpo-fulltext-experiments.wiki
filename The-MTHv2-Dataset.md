@@ -8,4 +8,4 @@ The medians are 74.0 for the width and 71.7 for the height. As we only need a ro
 
 `500 ⋅ 25 : 73 ≈ 171.2`
 
-Again, only a rough estimate is needed, so I will continue with applying the HRCenterNet to tiles of size **170×170 px** of the to-be-OCR'ed Jingbao segments.
+Again, only a rough estimate is needed, so I will continue with applying the HRCenterNet to tiles of size `170×170 px` of the to-be-OCR'ed Jingbao segments.
